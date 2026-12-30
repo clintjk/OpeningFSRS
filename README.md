@@ -49,20 +49,29 @@ npm run lint    # Runs TypeScript type checking (tsc --noEmit)
 
 ## Self-Hosting with Docker Compose (Pangolin & Portainer)
 
-The repository includes a production `Dockerfile` and `docker-compose.yml` configured for a single Node 22 container with persistent storage mounted at `/app/data`.
+The repository includes a production `Dockerfile`, a minimal `docker-compose.yml` wired to the external `pangolin` network, and a `stack.env.example` template so no host paths or secrets live in GitHub.
 
-1. **Deploy the stack** in Portainer (or from your VPS shell):
+1. **Create the data folder** on your VPS (ensuring UID `1000` / your non-root user owns it so the container can write `store.json`):
    ```bash
-   docker compose up -d --build
+   mkdir -p /path/to/openingfsrs/data
+   chown 1000:1000 /path/to/openingfsrs/data
    ```
-2. **Configure environment variables** (optional, in Portainer or a `.env` file beside `docker-compose.yml`):
-   - Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` to pre-seed the admin account automatically.
-   - Or leave them blank and claim the admin account from the UI on first boot via **Settings → Create admin account**.
-   - Set `ALLOW_SIGNUP=false` if you want to disable open registration after creating your accounts.
-3. **Connect Pangolin:**
-   - **Host port option (default):** Point your Pangolin resource at `127.0.0.1:8088` (mapped to container port `3000`).
-   - **Docker network option:** Uncomment the `pangolin` external network block in `docker-compose.yml` and remove `ports`, then point Pangolin at `openingfsrs:3000`.
-4. **Verify health:** The container healthcheck polls `http://127.0.0.1:3000/api/bootstrap`.
+2. **Set your environment variables** using `stack.env.example`:
+   - In **Portainer:** paste the values into the stack’s **Environment variables** section (or upload `stack.env`).
+   - From the **VPS shell:** copy `stack.env.example` to `stack.env` (it is git-ignored) and edit it:
+     ```bash
+     cp stack.env.example stack.env
+     nano stack.env
+     ```
+   - Set `DATA_PATH` to your VPS folder (e.g. `/path/to/openingfsrs/data`).
+   - Leave `ADMIN_EMAIL` / `ADMIN_PASSWORD` blank to claim the admin account on first launch via **Settings → Create admin account**, or fill them in to pre-seed it.
+   - Set `ALLOW_SIGNUP=false` once accounts are created if you want invite/admin-only access.
+3. **Deploy the stack:**
+   ```bash
+   docker compose --env-file stack.env up -d --build
+   ```
+   *(In Portainer, deploy the Git stack directly with the env vars configured.)*
+4. **Point Pangolin** at `openingfsrs:3000` on the `pangolin` Docker network.
 
 ### Built-in Stockfish 19 Engine
 
