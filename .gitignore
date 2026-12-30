@@ -8,5 +8,5 @@ coverage/
 !.env.example
 stack.env
 !stack.env.example
-data/
+/data/
 

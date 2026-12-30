@@ -5,5 +5,5 @@ dist
 .env.*
 stack.env
 *.log
-data
+/data
 
