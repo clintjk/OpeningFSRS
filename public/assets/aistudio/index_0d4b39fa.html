@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chess trainer</title>
+<meta name="claude:search" content="A chess opening trainer covering the Caro-Kann, London System, Italian Game, Scandinavian and Queen’s Gambit Declined, plus openings you add. Arrows teach new moves, missed positions return like flashcards, and bars show completion.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css"></head><body><main>
+<header><h1>Chess trainer</h1><button id="menu" aria-label="Settings">☰</button></header>
+<nav id="tabs"><button data-m="learn">Learn</button><button data-m="mix">Mix</button><button data-m="review" id="review">Review</button></nav>
+<select class="act" id="pick" aria-label="Opening"></select>
+<section id="chooser"><h2>Choose an opening</h2><p>Pick one to open the board.</p><div id="cards"></div></section>
+<div id="sub"><button data-v="explore">Explore</button><button data-v="practise">Practise</button></div>
+<section id="setup"><p id="sinfo"></p><div id="chosen" role="group" aria-label="Openings to practise"></div><button class="act go" id="go">Start</button></section>
+<div id="layout"><section id="play"><div id="stage"><div id="eval" aria-label="Evaluation"><i></i><b></b></div><div id="wrap"><div id="board"></div><svg id="arrow" viewBox="0 0 8 8"></svg></div></div>
+<div id="bar2"><button id="back" aria-label="Previous move">‹</button><button id="fwd" aria-label="Next move">›</button><p id="moves"></p><button id="restart" aria-label="Start over" title="Start over">↺</button><button id="flip" aria-label="Flip board">⇅</button><button id="mute">♪</button></div>
+<p id="msg" aria-live="polite"></p><div id="actions"><button class="act warn" id="hint">Show a hint</button><button class="act" id="next">Next line</button><button class="act bad" id="end">End session</button></div><div id="info"></div></section><aside id="side-panel"><p id="stat"></p><progress id="bar" max="100" value="0"></progress><div id="map"></div></aside></div>
+<section id="settings" hidden><div class="item opts"><h2>Appearance</h2>
+<label>Theme<select id="s-theme"><option value="">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<label>Board colours<select id="s-board"><option value="blue">Blue</option><option value="green">Green</option><option value="brown">Brown</option></select></label>
+<label>Coordinates<input type="checkbox" id="s-coords"></label><label>Sound<input type="checkbox" id="s-sound"></label><label>Evaluation bar in Explore<input type="checkbox" id="s-eval"></label>
+<label>Review target<select id="s-retention"><option value="0.85">Fewer reviews (85%)</option><option value="0.9">Balanced (90%)</option><option value="0.95">Remember more (95%)</option></select></label></div>
+<div class="item"><h2>Your lines</h2><div id="manage"><select class="act" id="linepick" aria-label="Opening to manage"></select><p id="note" aria-live="polite"></p><div id="list"></div>
+<h2>Add a line</h2><textarea id="own" rows="2" placeholder="e4 c6 d4 d5" aria-label="New line"></textarea><button class="act go" id="add">Add line</button>
+<details><summary>Add a new opening</summary><p><input class="act" id="name" placeholder="Opening name" aria-label="Opening name"> <select class="act" id="side" aria-label="Your side"><option value="w">I play White</option><option value="b">I play Black</option></select></p><textarea id="rows" rows="4" placeholder="One line per row" aria-label="Lines"></textarea><button class="act go" id="make">Add opening</button></details>
+<p><button class="act bad" id="reset">Reset progress</button> <button class="act bad" id="remove">Delete opening</button></p></div></div>
+<div class="item"><h2>Backup</h2><textarea id="backup" rows="3" aria-label="Backup text" placeholder="Export to copy your progress, or paste a backup here"></textarea><button class="act" id="export">Export</button><button class="act" id="import">Import</button><p id="bnote" aria-live="polite"></p></div>
+<details><summary>About</summary><p>Starter lines, weighted by a rough estimate of how often you’ll meet them. Progress is saved in this browser only. Engine: Stockfish 19 (GPL-3.0). Chess pieces by Colin M.L. Burnett (CC BY-SA 3.0).</p></details></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script><script src="https://cdn.jsdelivr.net/npm/ts-fsrs@5.4.1/dist/index.umd.js"></script><script src="data.js"></script><script src="core.js"></script><script src="trainer.js"></script><script src="engine.js"></script><script src="explore.js"></script><script src="main.js"></script></body></html>

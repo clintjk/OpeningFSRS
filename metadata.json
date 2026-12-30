@@ -1,0 +1,6 @@
+{
+  "name": "Chess Trainer",
+  "description": "OpeningFSRS is a self-hosted spaced-repetition chess opening trainer with FSRS scheduling, Practise and Explore modes, transposition detection, built-in Stockfish 19 evaluation, Lichess study import with move notes, and unified admin-managed openings with per-user progress.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

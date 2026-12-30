@@ -1,0 +1,33 @@
+services:
+  openingfsrs:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: openingfsrs
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DATA_DIR=/app/data
+      # Set to false once accounts are created if you want invite/admin-only access
+      - ALLOW_SIGNUP=true
+      # Optional: pre-configure the admin account via Portainer/env instead of first-run UI
+      # - ADMIN_EMAIL=admin@yourdomain.com
+      # - ADMIN_PASSWORD=change-me-to-a-strong-password
+    volumes:
+      - ./data:/app/data
+    # Bind to localhost only and point your Pangolin resource to this port
+    # (or remove ports and attach directly to Pangolin's Docker network below).
+    ports:
+      - "127.0.0.1:8088:3000"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/api/bootstrap >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    # Optional: if Pangolin runs on the same VPS/Docker network, attach directly:
+    # networks:
+    #   - pangolin
+# networks:
+#   pangolin:
+#     external: true
